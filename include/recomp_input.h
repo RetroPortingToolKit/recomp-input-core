@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define RI_MAX_DEVICES 8
+#define RI_MAX_DEVICES 16
 #define RI_MAX_PLAYERS 8
 /* Action masks are uint32_t; all 32 bits are available to host profiles. */
 #define RI_MAX_ACTIONS 32
