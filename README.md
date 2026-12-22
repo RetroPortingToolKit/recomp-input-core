@@ -14,6 +14,13 @@ its settings, snapshots and capture state. Serialize access to one context;
 different contexts have no shared mutable storage. No threads or disk I/O are
 created by the service.
 
+## Racing wheels
+
+`recomp_input_wheel.h` recognises a racing wheel from its raw description and
+writes a standard controller mapping for it. `recomp_input_sdl_wheel.h` is a
+header-only SDL2/SDL3 adapter; the library itself still has no SDL dependency.
+See [docs/WHEELS.md](docs/WHEELS.md).
+
 ## Existing contracts preserved
 
 - The launcher button/axis/combo encoding is retained: 1 + button index,
