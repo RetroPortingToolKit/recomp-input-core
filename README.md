@@ -154,3 +154,27 @@ Public repositories that pin this core as a submodule today:
   <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
 </p>
 `ri_player_device_id` exposes the selected live backend ID for handle-owning adapters; it distinguishes disconnect from a valid ID of zero and does not choose or own a device.
+
+## Typing on an on-screen keyboard
+
+`recomp_input_typing.h` lets a player type on a guest's own on-screen keyboard.
+It reads the finished touch screen once per frame, recognises a known keyboard
+and answers with a pen position that taps the keys. It never reads or writes
+guest code or memory. The host decides where characters come from, applies the
+pen and gives the player's own pen priority with `ri_typing_clear`.
+
+The console supplies each layout as data: the rectangle, group and character of
+every key on every page, which keys the page shows highlighted, and which key
+leads to which page. A layout holds positions and characters, never pictures or
+their hashes. A page is shown if every key stands on the exact board colour,
+keys of one group look alike at their corners, and exactly the expected ones are
+highlighted, in whatever colour. One pressed key may differ. Checking stops at
+the first difference.
+
+A character missing on the current page is reached by the shortest known way. A
+page counts as changed only when its keys were drawn anew and then kept still
+for three frames, so a highlighted shift key alone does not count. If that takes
+over 40 frames the character is given up instead of typing a wrong one. The
+queue holds 64 characters and is dropped when the keyboard has been away for 30
+frames. `tests/typing_test.c` uses an invented keyboard on a guest that draws
+up to eight frames late.
