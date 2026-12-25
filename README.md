@@ -129,6 +129,27 @@ unsigned 32-bit subtraction. Millisecond timestamps use one monotonic clock.
 No worker, lock, SDL dependency, handle ownership, or hardware capabilities are
 added by the provider.
 
+## Host keyboard
+
+`recomp_input_keyboard.h` makes a USB boot keyboard of a console out of the host's.
+Usages are those of the USB HID tables, which SDL scancodes share. It has no lock,
+clock, thread or file, and nothing in it may be logged, counted or hashed: what is
+typed can be a password.
+
+- A host that looks at what is held uses `ri_kbd_snapshot` and the latch, which keeps
+  the keys from the controllers until all of them are up again.
+- A host that gets events uses `ri_kbd_host`. It keeps the order, loses no tap, and
+  decides at the press whether a key is typed or is a control. Call
+  `ri_kbd_host_typing` and `ri_kbd_host_stamp` at each sampling point. The stamped
+  events are what a recording keeps and a netplay peer sends.
+- `ri_kbd_device` turns such events into reports, one event more in each. The tick of
+  a report follows from the events alone, so it does not matter when it is asked for.
+- `ri_kbd_us_character` and `ri_kbd_repeat` are for consoles whose keyboard library is
+  host code. There is one layout, written from the US standard.
+
+The unit was written for this repository. Section A behaves as the host half of wiillr's
+`src/keyboard.c` (lines 33-53 at `e264f32`, Matthew Stanley), which has not moved here yet.
+
 ## Used by
 
 Public repositories that pin this core as a submodule today:
