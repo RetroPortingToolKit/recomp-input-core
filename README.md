@@ -150,6 +150,21 @@ typed can be a password.
 The unit was written for this repository. Section A behaves as the host half of wiillr's
 `src/keyboard.c` (lines 33-53 at `e264f32`, Matthew Stanley), which has not moved here yet.
 
+## Controller motion
+
+`recomp_input_motion.h` turns the gyroscope and the accelerometer of the host's
+controller into those of a console: the axes of Nintendo's consoles, turns in rad/s and
+the pull of gravity in g. Units, rounding and limits of the console stay with the
+consumer, and so does switching the sensors on. There is one `ri_motion` for each
+controller, and it is not shared between threads.
+
+- Between two samples of the console it takes the mean, so that no turn is lost.
+- `sensitivity` is in percent, 25 to 400. Gravity tilts as far as the scaled turn, or a
+  game that corrects its aim with gravity would pull it back.
+- Without an accelerometer gravity follows the turns and goes back to level slowly.
+
+It was moved here from `apps/ctr_motion.cpp` of a 3DS engine by the same author, which is not public (Matthew Stanley, given under MIT).
+
 ## Used by
 
 Public repositories that pin this core as a submodule today:
