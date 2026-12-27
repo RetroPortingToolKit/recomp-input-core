@@ -35,6 +35,12 @@
       "revision": "403bf4f2c960644c35fca8d8c9a1aa7d03858846",
       "path": "runner/input_map.c",
       "sha256": "73d5e968767f05a7d31f376d31be859a7e8e34963ae7fed07fc67ec34b47bd0a"
+    },
+    {
+      "repository": "3dsllr",
+      "revision": "ba97a2f1e1a1838944aa325e0af0b40d7a85d8a4",
+      "path": "apps/ctr_motion.cpp",
+      "sha256": "d677bbba525090c2badb3c6a50a0e9e3f269de93acdf25ca62af956e5d45b7a8"
     }
   ],
   "changes": [
@@ -42,6 +48,7 @@
     "Per-instance controller selection and shared launcher binding encoding retained.",
     "Rest band8000, capture20000 and Genesis strict percentage-axis threshold retained.",
     "Physical-key reconnection, ambiguous model-GUID handling and transactional saved-selection callback made explicit.",
-    "Friendly labels keep remembered names and do not expose GUIDs as primary labels."
+    "Friendly labels keep remembered names and do not expose GUIDs as primary labels.",
+    "Motion: the sensor arithmetic of 3dsllr by the same owner, given here under MIT; the 3DS units, rounding and limits, SDL and the settings stayed with the consumer."
   ]
 }
